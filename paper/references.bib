@@ -1,17 +1,75 @@
-% Placeholder bibliography. Replace with real citations before
-% submission -- pull BibTeX entries directly from arXiv/OpenReview for
-% each related-work claim in main.tex.
-%
-% Suggested starting points identified during related-work research:
-%   - LLM-judge reliability / bias studies (evaluator overconfidence,
-%     reduced sensitivity vs. human raters)
-%   - Adversarial / peer-pressure agent benchmarks (e.g. KAIROS-style
-%     collaborative-adversarial evaluation)
-%   - Workshops on LLM evaluator validity (e.g. NeurIPS 2026 "JUDGe")
-%
-% @inproceedings{example2026,
-%   title     = {Example Title},
-%   author    = {Author, A.},
-%   booktitle = {Proceedings of Example Venue},
-%   year      = {2026}
-% }
+% ---------- Benchmarks, saturation, and evaluation methodology ----------
+@inproceedings{hendrycks2021mmlu, title={Measuring Massive Multitask Language Understanding}, author={Hendrycks, Dan and Burns, Collin and Basart, Steven and Zou, Andy and Mazeika, Mantas and Song, Dawn and Steinhardt, Jacob}, booktitle={International Conference on Learning Representations (ICLR)}, year={2021}}
+@inproceedings{hendrycks2021math, title={Measuring Mathematical Problem Solving With the {MATH} Dataset}, author={Hendrycks, Dan and Burns, Collin and Kadavath, Saurav and Arora, Akul and Basart, Steven and Tang, Eric and Song, Dawn and Steinhardt, Jacob}, booktitle={NeurIPS Datasets and Benchmarks Track}, year={2021}}
+@article{cobbe2021gsm8k, title={Training Verifiers to Solve Math Word Problems}, author={Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and others}, journal={arXiv preprint arXiv:2110.14168}, year={2021}}
+@article{liang2023helm, title={Holistic Evaluation of Language Models}, author={Liang, Percy and Bommasani, Rishi and Lee, Tony and others}, journal={Transactions on Machine Learning Research}, year={2023}}
+@article{srivastava2023bigbench, title={Beyond the Imitation Game: Quantifying and Extrapolating the Capabilities of Language Models}, author={Srivastava, Aarohi and others}, journal={Transactions on Machine Learning Research}, year={2023}}
+@inproceedings{rein2024gpqa, title={{GPQA}: A Graduate-Level Google-Proof {Q\&A} Benchmark}, author={Rein, David and Hou, Betty Li and Stickland, Asa Cooper and Petty, Jackson and Pang, Richard Yuanzhe and Dirani, Julien and Michael, Julian and Bowman, Samuel R.}, booktitle={Conference on Language Modeling (COLM)}, year={2024}}
+@article{phan2025hle, title={Humanity's Last Exam}, author={Phan, Long and Gatti, Alice and Han, Ziwen and others}, journal={arXiv preprint arXiv:2501.14249}, year={2025}}
+@inproceedings{jimenez2024swebench, title={{SWE}-bench: Can Language Models Resolve Real-World {GitHub} Issues?}, author={Jimenez, Carlos E. and Yang, John and Wettig, Alexander and Yao, Shunyu and Pei, Kexin and Press, Ofir and Narasimhan, Karthik}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+@inproceedings{kiela2021dynabench, title={Dynabench: Rethinking Benchmarking in {NLP}}, author={Kiela, Douwe and Bartolo, Max and Nie, Yixin and others}, booktitle={Proceedings of NAACL-HLT}, year={2021}}
+@inproceedings{nie2020anli, title={Adversarial {NLI}: A New Benchmark for Natural Language Understanding}, author={Nie, Yixin and Williams, Adina and Dinan, Emily and Bansal, Mohit and Weston, Jason and Kiela, Douwe}, booktitle={Proceedings of ACL}, year={2020}}
+@inproceedings{ribeiro2020checklist, title={Beyond Accuracy: Behavioral Testing of {NLP} Models with {CheckList}}, author={Ribeiro, Marco Tulio and Wu, Tongshuang and Guestrin, Carlos and Singh, Sameer}, booktitle={Proceedings of ACL}, year={2020}}
+@article{biderman2024trenches, title={Lessons from the Trenches on Reproducible Evaluation of Language Models}, author={Biderman, Stella and Schoelkopf, Hailey and Sutawika, Lintang and others}, journal={arXiv preprint arXiv:2405.14782}, year={2024}}
+@inproceedings{white2025livebench, title={{LiveBench}: A Challenging, Contamination-Free {LLM} Benchmark}, author={White, Colin and Dooley, Samuel and Roberts, Manley and others}, booktitle={International Conference on Learning Representations (ICLR)}, year={2025}}
+@inproceedings{sprague2024musr, title={{MuSR}: Testing the Limits of Chain-of-Thought with Multistep Soft Reasoning}, author={Sprague, Zayne and Ye, Xi and Bostrom, Kaj and Chaudhuri, Swarat and Durrett, Greg}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+@article{shevlane2023extreme, title={Model Evaluation for Extreme Risks}, author={Shevlane, Toby and Farquhar, Sebastian and Garfinkel, Ben and others}, journal={arXiv preprint arXiv:2305.15324}, year={2023}}
+
+% ---------- Data contamination ----------
+@inproceedings{golchin2024timetravel, title={Time Travel in {LLMs}: Tracing Data Contamination in Large Language Models}, author={Golchin, Shahriar and Surdeanu, Mihai}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+@article{yang2023rephrased, title={Rethinking Benchmark and Contamination for Language Models with Rephrased Samples}, author={Yang, Shuo and Chiang, Wei-Lin and Zheng, Lianmin and Gonzalez, Joseph E. and Stoica, Ion}, journal={arXiv preprint arXiv:2311.04850}, year={2023}}
+@article{xu2024contamsurvey, title={Benchmark Data Contamination of Large Language Models: A Survey}, author={Xu, Cheng and Guan, Shuhao and Greene, Derek and Kechadi, M-Tahar}, journal={arXiv preprint arXiv:2406.04244}, year={2024}}
+
+% ---------- Reasoning failures, shortcuts, heuristics ----------
+@article{geirhos2020shortcut, title={Shortcut Learning in Deep Neural Networks}, author={Geirhos, Robert and Jacobsen, J{\"o}rn-Henrik and Michaelis, Claudio and Zemel, Richard and Brendel, Wieland and Bethge, Matthias and Wichmann, Felix A.}, journal={Nature Machine Intelligence}, volume={2}, pages={665--673}, year={2020}}
+@inproceedings{mccoy2019right, title={Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference}, author={McCoy, R. Thomas and Pavlick, Ellie and Linzen, Tal}, booktitle={Proceedings of ACL}, year={2019}}
+@inproceedings{gururangan2018artifacts, title={Annotation Artifacts in Natural Language Inference Data}, author={Gururangan, Suchin and Swayamdipta, Swabha and Levy, Omer and Schwartz, Roy and Bowman, Samuel R. and Smith, Noah A.}, booktitle={Proceedings of NAACL-HLT}, year={2018}}
+@inproceedings{jia2017adversarial, title={Adversarial Examples for Evaluating Reading Comprehension Systems}, author={Jia, Robin and Liang, Percy}, booktitle={Proceedings of EMNLP}, year={2017}}
+@inproceedings{patel2021svamp, title={Are {NLP} Models Really Able to Solve Simple Math Word Problems?}, author={Patel, Arkil and Bhattamishra, Satwik and Goyal, Navin}, booktitle={Proceedings of NAACL-HLT}, year={2021}}
+@inproceedings{shi2023distracted, title={Large Language Models Can Be Easily Distracted by Irrelevant Context}, author={Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed and Sch{\"a}rli, Nathanael and Zhou, Denny}, booktitle={International Conference on Machine Learning (ICML)}, year={2023}}
+@inproceedings{mirzadeh2025gsmsymbolic, title={{GSM-Symbolic}: Understanding the Limitations of Mathematical Reasoning in Large Language Models}, author={Mirzadeh, Iman and Alizadeh, Keivan and Shahrokhi, Hooman and Tuzel, Oncel and Bengio, Samy and Farajtabar, Mehrdad}, booktitle={International Conference on Learning Representations (ICLR)}, year={2025}}
+@inproceedings{dziri2023faith, title={Faith and Fate: Limits of Transformers on Compositionality}, author={Dziri, Nouha and Lu, Ximing and Sclar, Melanie and others}, booktitle={Advances in Neural Information Processing Systems (NeurIPS)}, year={2023}}
+@article{mccoy2024embers, title={Embers of Autoregression Show How Large Language Models Are Shaped by the Problem They Are Trained to Solve}, author={McCoy, R. Thomas and Yao, Shunyu and Friedman, Dan and Hardy, Mathew D. and Griffiths, Thomas L.}, journal={Proceedings of the National Academy of Sciences}, volume={121}, number={41}, year={2024}}
+@inproceedings{berglund2024reversal, title={The Reversal Curse: {LLMs} Trained on ``{A} is {B}'' Fail to Learn ``{B} is {A}''}, author={Berglund, Lukas and Tong, Meg and Kaufmann, Max and Balesni, Mikita and Stickland, Asa Cooper and Korbak, Tomasz and Evans, Owain}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+@article{liu2024lost, title={Lost in the Middle: How Language Models Use Long Contexts}, author={Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy}, journal={Transactions of the Association for Computational Linguistics}, volume={12}, year={2024}}
+@article{mckenzie2023inverse, title={Inverse Scaling: When Bigger Isn't Better}, author={McKenzie, Ian R. and Lyzhov, Alexander and Pieler, Michael and others}, journal={Transactions on Machine Learning Research}, year={2023}}
+@inproceedings{chen2024premise, title={Premise Order Matters in Reasoning with Large Language Models}, author={Chen, Xinyun and Chi, Ryan A. and Wang, Xuezhi and Zhou, Denny}, booktitle={International Conference on Machine Learning (ICML)}, series={PMLR}, volume={235}, year={2024}}
+@inproceedings{huang2024selfcorrect, title={Large Language Models Cannot Self-Correct Reasoning Yet}, author={Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+@inproceedings{wei2022cot, title={Chain-of-Thought Prompting Elicits Reasoning in Large Language Models}, author={Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Ichter, Brian and Xia, Fei and Chi, Ed and Le, Quoc and Zhou, Denny}, booktitle={Advances in Neural Information Processing Systems (NeurIPS)}, year={2022}}
+@inproceedings{kambhampati2024plan, title={Position: {LLMs} Can't Plan, But Can Help Planning in {LLM}-Modulo Frameworks}, author={Kambhampati, Subbarao and Valmeekam, Karthik and Guan, Lin and others}, booktitle={International Conference on Machine Learning (ICML)}, year={2024}}
+
+% ---------- Hallucination, calibration, sycophancy ----------
+@inproceedings{lin2022truthfulqa, title={{TruthfulQA}: Measuring How Models Mimic Human Falsehoods}, author={Lin, Stephanie and Hilton, Jacob and Evans, Owain}, booktitle={Proceedings of ACL}, year={2022}}
+@article{ji2023hallucination, title={Survey of Hallucination in Natural Language Generation}, author={Ji, Ziwei and Lee, Nayeon and Frieske, Rita and others}, journal={ACM Computing Surveys}, volume={55}, number={12}, year={2023}}
+@article{kadavath2022know, title={Language Models (Mostly) Know What They Know}, author={Kadavath, Saurav and Conerly, Tom and Askell, Amanda and others}, journal={arXiv preprint arXiv:2207.05221}, year={2022}}
+@inproceedings{sharma2024sycophancy, title={Towards Understanding Sycophancy in Language Models}, author={Sharma, Mrinank and Tong, Meg and Korbak, Tomasz and others}, booktitle={International Conference on Learning Representations (ICLR)}, year={2024}}
+
+% ---------- LLM-as-judge reliability ----------
+@inproceedings{zheng2023judge, title={Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}}, author={Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and others}, booktitle={NeurIPS Datasets and Benchmarks Track}, year={2023}}
+@inproceedings{wang2024fair, title={Large Language Models are not Fair Evaluators}, author={Wang, Peiyi and Li, Lei and Chen, Liang and others}, booktitle={Proceedings of ACL}, year={2024}}
+
+% ---------- Finance and accounting benchmarks ----------
+@inproceedings{chen2021finqa, title={{FinQA}: A Dataset of Numerical Reasoning over Financial Data}, author={Chen, Zhiyu and Chen, Wenhu and Smiley, Charese and others}, booktitle={Proceedings of EMNLP}, year={2021}}
+@inproceedings{chen2022convfinqa, title={{ConvFinQA}: Exploring the Chain of Numerical Reasoning in Conversational Finance Question Answering}, author={Chen, Zhiyu and Li, Shiyang and Smiley, Charese and Ma, Zhiqiang and Shah, Sameena and Wang, William Yang}, booktitle={Proceedings of EMNLP}, year={2022}}
+@inproceedings{zhu2021tatqa, title={{TAT-QA}: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance}, author={Zhu, Fengbin and Lei, Wenqiang and Huang, Youcheng and others}, booktitle={Proceedings of ACL-IJCNLP}, year={2021}}
+@article{islam2023financebench, title={{FinanceBench}: A New Benchmark for Financial Question Answering}, author={Islam, Pranab and Kannappan, Anand and Kiela, Douwe and Qian, Rebecca and Scherrer, Nino and Vidgen, Bertie}, journal={arXiv preprint arXiv:2311.11944}, year={2023}}
+@inproceedings{koncel2024bizbench, title={{BizBench}: A Quantitative Reasoning Benchmark for Business and Finance}, author={Koncel-Kedziorski, Rik and Krumdick, Michael and Lai, Viet and Reddy, Varshini and Lovering, Charles and Tanner, Chris}, booktitle={Proceedings of ACL}, year={2024}}
+@article{wu2023bloomberggpt, title={{BloombergGPT}: A Large Language Model for Finance}, author={Wu, Shijie and Irsoy, Ozan and Lu, Steven and others}, journal={arXiv preprint arXiv:2303.17564}, year={2023}}
+
+% ---------- Documentation and responsible release ----------
+@article{gebru2021datasheets, title={Datasheets for Datasets}, author={Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and others}, journal={Communications of the ACM}, volume={64}, number={12}, year={2021}}
+@inproceedings{mitchell2019modelcards, title={Model Cards for Model Reporting}, author={Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and others}, booktitle={Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT*)}, year={2019}}
+
+% ---------- Statistics ----------
+@article{wilson1927probable, title={Probable Inference, the Law of Succession, and Statistical Inference}, author={Wilson, Edwin B.}, journal={Journal of the American Statistical Association}, volume={22}, number={158}, pages={209--212}, year={1927}}
+@article{brown2001interval, title={Interval Estimation for a Binomial Proportion}, author={Brown, Lawrence D. and Cai, T. Tony and DasGupta, Anirban}, journal={Statistical Science}, volume={16}, number={2}, pages={101--133}, year={2001}}
+
+% ---------- Standards, regulation and model risk governance ----------
+@techreport{nist2023rmf, title={Artificial Intelligence Risk Management Framework ({AI RMF} 1.0)}, author={{National Institute of Standards and Technology}}, institution={NIST}, number={NIST AI 100-1}, year={2023}}
+@techreport{nist2024genai, title={Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile}, author={{National Institute of Standards and Technology}}, institution={NIST}, number={NIST AI 600-1}, year={2024}}
+@techreport{fed2011sr117, title={Supervisory Guidance on Model Risk Management ({SR} 11-7)}, author={{Board of Governors of the Federal Reserve System and Office of the Comptroller of the Currency}}, year={2011}}
+@techreport{treasury2024ai, title={Artificial Intelligence in Financial Services}, author={{U.S. Department of the Treasury}}, year={2024}, month={December}}
+@techreport{gao2025ai, title={Artificial Intelligence: Use and Oversight in Financial Services}, author={{U.S. Government Accountability Office}}, number={GAO-25-107197}, year={2025}}
+@misc{whitehouse2025actionplan, title={Winning the Race: America's {AI} Action Plan}, author={{The White House}}, year={2025}, month={July}}
+@misc{fasb715, title={{ASC} 715, Compensation---Retirement Benefits}, author={{Financial Accounting Standards Board}}, howpublished={FASB Accounting Standards Codification}}
+@misc{fasb830, title={{ASC} 830, Foreign Currency Matters}, author={{Financial Accounting Standards Board}}, howpublished={FASB Accounting Standards Codification}}

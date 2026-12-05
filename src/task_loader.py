@@ -10,7 +10,7 @@ Expected layout, one directory per task:
         solution/solve.py
         tests/test_outputs.py
 
-This mirrors the Dynamo platform's task layout so real task exports can
+This uses a simple, portable task layout so task exports can
 be dropped in with minimal reshaping.
 """
 from __future__ import annotations

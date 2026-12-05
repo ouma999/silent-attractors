@@ -1,6 +1,6 @@
 """
 Builds environment/data/subsidiary_data.db -- source artifact for
-demo_fx_consolidation, mirroring the real Dynamo task's structure
+demo_fx_consolidation, mirroring a real consolidation workflow's structure
 (multiple subsidiaries, exchange rates, multi-year local inflation
 data, one subsidiary crossing the highly-inflationary threshold).
 """

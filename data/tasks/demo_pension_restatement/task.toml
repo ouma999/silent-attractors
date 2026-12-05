@@ -15,10 +15,10 @@ tolerance_pct = 1.0
 [metadata]
 category = "business_operations"
 subcategory = "pension_accounting"
-source = "fictionalized, mechanism-faithful reconstruction of a real Dynamo task pattern -- not the original task content"
+source = "author-designed task; all companies, people and figures are fictional"
 
 [artifacts]
-# The three messy source artifacts, mirroring the real Dynamo task's
+# The three messy source artifacts, mirroring a real reporting workflow's
 # structure. The current single-turn text harness embeds the same
 # facts directly in instruction.md so it can be solved via a plain
 # chat completion; these files exist for realism and for an eventual

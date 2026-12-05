@@ -15,7 +15,7 @@ tolerance_pct = 1.0
 [metadata]
 category = "business_operations"
 subcategory = "foreign_currency_consolidation"
-source = "fictionalized, mechanism-faithful reconstruction of a real Dynamo task pattern -- not the original task content"
+source = "author-designed task; all companies, people and figures are fictional"
 
 [artifacts]
 sqlite_db = "environment/data/subsidiary_data.db"
