@@ -63,7 +63,7 @@ class AnthropicClient(ModelClient):
                 "max_tokens": self.max_tokens,
                 "messages": [{"role": "user", "content": prompt}],
             },
-            timeout=120,
+            timeout=600,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -97,7 +97,7 @@ class OpenAIClient(ModelClient):
                 "max_completion_tokens": self.max_tokens,
                 "messages": [{"role": "user", "content": prompt}],
             },
-            timeout=120,
+            timeout=600,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -132,7 +132,7 @@ class GeminiClient(ModelClient):
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"maxOutputTokens": self.max_tokens},
             },
-            timeout=120,
+            timeout=600,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -201,6 +201,10 @@ def run_model_on_task(client: ModelClient, task: Task, trial: int = 0) -> RunRes
             response = ""
             error = str(exc)
             transient = any(code in error for code in ("429", "500", "502", "503", "504", "timed out", "Timeout"))
+            # A read timeout after 10 minutes means the model is reasoning very
+            # long; retry it only once rather than burning five more attempts.
+            if "Read timed out" in error and attempt >= 1:
+                break
             if "insufficient_quota" in error or not transient or attempt == len(delays):
                 break
             print(f"  {task.task_id} trial {trial}: {error[:60]} -- retrying in {delays[attempt]}s")
