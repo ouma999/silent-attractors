@@ -23,7 +23,7 @@ The focus is financial and regulatory reporting (pension accounting under ASC 71
 | gpt-5-mini | – | – | 5/5 | 5/5 | 4/5 |
 | claude-haiku-4-5 | 3/5 | 3/5 | 0/5 | 4/5 | 1/5 |
 
-Reasoning models pass 44 of 45 trials on the three harder tasks, but take minutes per item on the annuity reserve (gpt-5: 184–550 s). claude-haiku-4-5 answers in 4–9 s and passes 5 of 15 (Fisher exact p < 1e-6). Reliability on these tasks tracks reasoning effort. Details in the paper and `data/results/eval_summary.md`.
+Reasoning models pass 44 of 45 trials on the three harder tasks, but take minutes per item on the annuity reserve (gpt-5: 184–550 s). claude-haiku-4-5 answers in 4–9 s and passes 5 of 15 (Fisher exact p < 1e-6). Reading every failure, only 2 of Haiku's 10 misses were the targeted traps; 8 were arithmetic errors after correct reasoning (e.g., all five staleness trials handled every trap, then mis-summed by exactly 100,000). Reliability on these tasks tracks reasoning effort. Details in the paper and `data/results/eval_summary.md`.
 
 ## Repository layout
 
