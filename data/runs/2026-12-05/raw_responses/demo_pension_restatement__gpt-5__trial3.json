@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_pension_restatement",
+  "model_name": "gpt-5",
+  "trial": 3,
+  "raw_response": "FINAL ANSWER: 455500",
+  "latency_sec": 28.261356115341187,
+  "error": null
+}

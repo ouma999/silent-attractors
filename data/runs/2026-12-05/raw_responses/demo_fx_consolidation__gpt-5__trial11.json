@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_fx_consolidation",
+  "model_name": "gpt-5",
+  "trial": 11,
+  "raw_response": "FINAL ANSWER: 425000",
+  "latency_sec": 16.94094705581665,
+  "error": null
+}

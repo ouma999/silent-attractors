@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_deferred_tax_rate_change",
+  "model_name": "gpt-5-mini",
+  "trial": 3,
+  "raw_response": "FINAL ANSWER: 274000",
+  "latency_sec": 6.7574217319488525,
+  "error": null
+}

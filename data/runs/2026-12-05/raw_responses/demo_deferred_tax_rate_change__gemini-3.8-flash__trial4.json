@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_deferred_tax_rate_change",
+  "model_name": "gemini-3.8-flash",
+  "trial": 4,
+  "raw_response": "FINAL ANSWER: 274000",
+  "latency_sec": 59.32863998413086,
+  "error": null
+}

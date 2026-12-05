@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_annuity_due_reserve",
+  "model_name": "gpt-5-mini",
+  "trial": 3,
+  "raw_response": "FINAL ANSWER: 438458",
+  "latency_sec": 171.83656907081604,
+  "error": null
+}

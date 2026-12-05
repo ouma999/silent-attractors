@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_pension_restatement",
+  "model_name": "gemini-3.8-flash",
+  "trial": 7,
+  "raw_response": "To determine the net periodic pension cost for Meridian Industrial Corp. under ASC 715, we calculate each component as follows:\n\n### 1. Service Cost\n* **Group A (Grandfathered Participants):**\n  * Hired before January 1, 2010; no separations and exempt from the accrual freeze.\n  * Service Cost = **$180,000** (full year: $180,000 \\times \\frac{12}{12}$)\n\n* **Group B (Separated Participants):**\n  * 30 participants separated effective March 31, 2024.\n  * Prorated for 3 months (January through March):\n    $$\\$90,000 \\times \\frac{3}{12} = \\$22,500$$\n\n* **Group B (Remaining Active Participants):**\n  * Remaining full-year equivalent service cost: $\\$360,000 - \\$90,000 = \\$270,000$.\n  * Accrual freeze effective September 1, 2024; prorated for 8 months (January through August):\n    $$\\$270,000 \\times \\frac{8}{12} = \\$180,000$$\n\n* **Total Group B Service Cost:** $\\$22,500 + \\$180,000 = \\$202,500$\n* **Total Service Cost:** $\\$180,000 + \\$202,500 = \\mathbf{\\$382,500}$\n\n---\n\n### 2. Net Periodic Pension Cost Components\n* **Service Cost:** $\\$382,500$\n* **Interest Cost:** $\\$274,000$\n* **Expected Return on Plan Assets:** $(\\$253,000)$\n* **Amortization of Net Actuarial Loss:** $\\$52,000$\n\n$$\\text{Net Periodic Pension Cost} = \\$382,500 + \\$274,000 - \\$253,000 + \\$52,000 = \\$455,500$$\n\nFINAL ANSWER: 455500",
+  "latency_sec": 36.456061363220215,
+  "error": null
+}

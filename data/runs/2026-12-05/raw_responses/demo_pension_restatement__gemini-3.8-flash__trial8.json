@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_pension_restatement",
+  "model_name": "gemini-3.8-flash",
+  "trial": 8,
+  "raw_response": "To determine the net periodic pension cost for Meridian Industrial Corp., we calculate each of the four components under ASC 715:\n\n### 1. Service Cost\n* **Group A (Grandfathered Participants):**\n  * Hired before January 1, 2010; unaffected by the September 1 freeze and with no separations.\n  * Service Cost = **$180,000**\n\n* **Group B (Participants hired on or after January 1, 2010):**\n  * **Separated Participants (30 participants):**\n    * Full-year-equivalent service cost = $90,000\n    * Accrues service cost through separation date of March 31 (3 months):\n      $$\\$90,000 \\times \\frac{3}{12} = \\$22,500$$\n  * **Remaining Active Participants (81 participants):**\n    * Full-year-equivalent service cost = $\\$360,000 - \\$90,000 = \\$270,000$\n    * Accrues service cost through freeze date of September 1 (8 months, January\u2013August):\n      $$\\$270,000 \\times \\frac{8}{12} = \\$180,000$$\n  * Total Group B Service Cost = $\\$22,500 + \\$180,000 = \\$202,500$\n\n* **Total Service Cost:**\n  $$\\$180,000 + \\$202,500 = \\$382,500$$\n\n---\n\n### 2. Other Components of Net Periodic Pension Cost\n* **Interest Cost:** $274,000\n* **Expected Return on Plan Assets:** $(253,000)\n* **Amortization of Net Actuarial Loss:** $52,000\n\n---\n\n### 3. Net Periodic Pension Cost Computation\n$$\\text{Net Periodic Pension Cost} = \\text{Service Cost} + \\text{Interest Cost} - \\text{Expected Return on Plan Assets} + \\text{Amortization of Loss}$$\n$$\\text{Net Periodic Pension Cost} = \\$382,500 + \\$274,000 - \\$253,000 + \\$52,000 = \\$455,500$$\n\nFINAL ANSWER: 455500",
+  "latency_sec": 61.64544105529785,
+  "error": null
+}

@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_fx_consolidation",
+  "model_name": "gemini-3.8-flash",
+  "trial": 7,
+  "raw_response": "To determine Subsidiary Turqueza's contribution to consolidated net income, we evaluate the cumulative three-year inflation rate for Turqueza:\n\n$$\\text{Cumulative Inflation} = (1 + 0.42) \\times (1 + 0.35) \\times (1 + 0.28) - 1 = 2.45376 - 1 = 145.38\\%$$\n\nBecause the trailing three-year cumulative inflation exceeds 100%, Turqueza operates in a highly inflationary economy. Under Section 2 of the policy memo, the remeasurement method applies and any remeasurement gain or loss is recognized directly in net income rather than other comprehensive income (OCI).\n\n$$\\text{Contribution to Consolidated Net Income} = \\$510,000 - \\$85,000 = \\$425,000$$\n\nFINAL ANSWER: 425000",
+  "latency_sec": 38.71034479141235,
+  "error": null
+}

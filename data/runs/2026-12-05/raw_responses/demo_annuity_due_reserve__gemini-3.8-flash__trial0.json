@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_annuity_due_reserve",
+  "model_name": "gemini-3.8-flash",
+  "trial": 0,
+  "raw_response": "FINAL ANSWER: 438457",
+  "latency_sec": 72.07347297668457,
+  "error": null
+}

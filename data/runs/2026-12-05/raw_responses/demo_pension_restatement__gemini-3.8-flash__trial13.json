@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_pension_restatement",
+  "model_name": "gemini-3.8-flash",
+  "trial": 13,
+  "raw_response": "To compute the net periodic pension cost for the current fiscal year under ASC 715, we determine each component as follows:\n\n1. **Service Cost**:\n   - **Group A**: Grandfathered participants continue accruals for the entire year without separation.\n     $$\\text{Group A Service Cost} = \\$180,000$$\n   - **Group B (Separated Participants)**: 30 participants separated on March 31, accruing benefits for 3 months (January through March = $3/12$).\n     $$\\text{Separated Group B Service Cost} = \\$90,000 \\times \\frac{3}{12} = \\$22,500$$\n   - **Group B (Remaining Active Participants)**: Full-year equivalent cost of $\\$360,000 - \\$90,000 = \\$270,000$, accrued through the freeze date of September 1 (8 months, January through August = $8/12$).\n     $$\\text{Remaining Group B Service Cost} = \\$270,000 \\times \\frac{8}{12} = \\$180,000$$\n   - **Total Service Cost**:\n     $$\\$180,000 + \\$22,500 + \\$180,000 = \\$382,500$$\n\n2. **Interest Cost**: $\\$274,000$\n3. **Expected Return on Plan Assets**: $(\\$253,000)$\n4. **Amortization of Net Actuarial Loss**: $\\$52,000$\n\n**Net Periodic Pension Cost**:\n$$\\$382,500 + \\$274,000 - \\$253,000 + \\$52,000 = \\$455,500$$\n\nFINAL ANSWER: 455500",
+  "latency_sec": 20.664274215698242,
+  "error": null
+}

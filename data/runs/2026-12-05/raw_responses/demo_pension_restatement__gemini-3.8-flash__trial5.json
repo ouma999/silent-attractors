@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_pension_restatement",
+  "model_name": "gemini-3.8-flash",
+  "trial": 5,
+  "raw_response": "To determine the net periodic pension cost for the current fiscal year under ASC 715, we compute each of the four components:\n\n### 1. Service Cost\n* **Group A (Hired before 2010-01-01):** Grandfathered from the freeze with no separations during the year.\n  $$\\text{Group A Service Cost} = \\$180,000$$\n\n* **Group B (Hired on or after 2010-01-01):** \n  * **Separated Participants (30 participants):** Accrue credited service until their separation date of March 31 (3 months):\n    $$\\$90,000 \\times \\frac{3}{12} = \\$22,500$$\n  * **Remaining Active Participants (81 participants):** Accrue credited service until the accrual freeze date of September 1 (8 months):\n    $$(\\$360,000 - \\$90,000) \\times \\frac{8}{12} = \\$270,000 \\times \\frac{8}{12} = \\$180,000$$\n  * **Total Group B Service Cost:**\n    $$\\$22,500 + \\$180,000 = \\$202,500$$\n\n* **Total Service Cost:**\n  $$\\$180,000 + \\$202,500 = \\$382,500$$\n\n---\n\n### 2. Net Periodic Pension Cost Calculation\n\n$$\\begin{aligned}\n\\text{Net Periodic Pension Cost} &= \\text{Service Cost} + \\text{Interest Cost} - \\text{Expected Return on Plan Assets} + \\text{Amortization of Net Actuarial Loss} \\\\\n&= \\$382,500 + \\$274,000 - \\$253,000 + \\$52,000 \\\\\n&= \\$455,500\n\\end{aligned}$$\n\nFINAL ANSWER: 455500",
+  "latency_sec": 41.47224688529968,
+  "error": null
+}

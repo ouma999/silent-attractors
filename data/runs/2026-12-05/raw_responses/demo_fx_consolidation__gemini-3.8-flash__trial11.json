@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_fx_consolidation",
+  "model_name": "gemini-3.8-flash",
+  "trial": 11,
+  "raw_response": "To determine Subsidiary Turqueza's contribution to consolidated net income, we first assess whether its economy qualifies as highly inflationary under ASC 830 and Section 2 of the policy memo:\n\n1. **Cumulative Three-Year Inflation:**\n   $$\\text{Cumulative Inflation} = (1 + 0.42) \\times (1 + 0.35) \\times (1 + 0.28) - 1 = 2.45376 - 1 = 145.38\\%$$\n   (or $42\\% + 35\\% + 28\\% = 105\\%$ on a simple basis)\n\n   Both compounding and simple summation exceed the 100% threshold, meaning Subsidiary Turqueza operates in a highly inflationary economy.\n\n2. **Accounting Method:**\n   Because the economy is highly inflationary, the remeasurement method applies, requiring any remeasurement gain or loss to be recognized directly in net income rather than other comprehensive income (OCI).\n\n3. **Net Income Contribution:**\n   $$\\text{Translated Net Income Before Remeasurement} - \\text{Remeasurement Loss} = \\$510,000 - \\$85,000 = \\$425,000$$\n\nFINAL ANSWER: 425000",
+  "latency_sec": 35.32962512969971,
+  "error": null
+}

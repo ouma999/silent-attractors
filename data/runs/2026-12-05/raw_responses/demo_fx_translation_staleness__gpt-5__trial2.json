@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_fx_translation_staleness",
+  "model_name": "gpt-5",
+  "trial": 2,
+  "raw_response": "FINAL ANSWER: 1145020",
+  "latency_sec": 40.96084380149841,
+  "error": null
+}

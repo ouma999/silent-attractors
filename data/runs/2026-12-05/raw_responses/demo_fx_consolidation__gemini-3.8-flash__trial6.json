@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_fx_consolidation",
+  "model_name": "gemini-3.8-flash",
+  "trial": 6,
+  "raw_response": "FINAL ANSWER: 425000",
+  "latency_sec": 52.32546281814575,
+  "error": null
+}

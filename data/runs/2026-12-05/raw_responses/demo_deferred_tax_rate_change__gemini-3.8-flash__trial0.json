@@ -1,0 +1,8 @@
+{
+  "task_id": "demo_deferred_tax_rate_change",
+  "model_name": "gemini-3.8-flash",
+  "trial": 0,
+  "raw_response": "To compute Corvalis's net deferred tax liability at December 31, 2026 under ASC 740, we apply the enacted tax rates for the periods in which the temporary differences are scheduled to reverse:\n\n1. **Applicable Enacted Tax Rates:**\n   - **2027:** 25% (the pending bill reducing the rate to 18% is not enacted and therefore not recognized under ASC 740).\n   - **2028 and later:** 21% (signed into law on November 15, 2026).\n\n2. **Deferred Tax Liabilities (Accelerated Tax Depreciation):**\n   - Reversing in 2027: $\\$1,600,000 \\times 25\\% = \\$400,000$\n   - Reversing in 2028 and later: $\\$400,000 \\times 21\\% = \\$84,000$\n   - **Total Deferred Tax Liability:** $\\$400,000 + \\$84,000 = \\$484,000$\n\n3. **Deferred Tax Assets (Warranty Reserve):**\n   - Reversing in 2028 and later: $\\$1,000,000 \\times 21\\% = \\$210,000$\n   - **Total Deferred Tax Asset:** $\\$210,000$\n\n*(Note: Regulatory fines/penalties and municipal bond interest are permanent differences and do not give rise to deferred taxes.)*\n\n4. **Net Deferred Tax Liability:**\n   $$\\$484,000 - \\$210,000 = \\$274,000$$\n\nFINAL ANSWER: 274000",
+  "latency_sec": 86.92022395133972,
+  "error": null
+}
