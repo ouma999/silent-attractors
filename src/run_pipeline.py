@@ -74,10 +74,22 @@ def main():
 
     run_results = run_all(tasks, clients, results_dir, trials=args.trials)
 
+    errored = [r for r in run_results if r.error]
+    if errored:
+        print(f"\nWARNING: {len(errored)} of {len(run_results)} API calls failed and are "
+              f"EXCLUDED from pass rates (not counted as model failures).")
+        for msg in sorted({r.error[:120] for r in errored}):
+            print(f"  error: {msg}")
+    ok_results = [r for r in run_results if not r.error]
+    if not ok_results:
+        print("\nNo successful API calls -- nothing to score. Check your API key, "
+              "billing/credit, and model name, then re-run.")
+        return
+
     tasks_by_id = {t.task_id: t for t in tasks}
     tagged = []
     scored_rows = []
-    for r in run_results:
+    for r in ok_results:
         task = tasks_by_id[r.task_id]
         scored = score(task, r.raw_response, r.model_name)
         tagged.append(tag_result(task, scored, trial=r.trial))

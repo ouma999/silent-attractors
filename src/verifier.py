@@ -24,8 +24,10 @@ class ScoredResult:
     parse_error: bool
 
 
+# Tolerates markdown emphasis around the label and value
+# (e.g. "**FINAL ANSWER:** $455,500"), which some models emit by default.
 FINAL_ANSWER_RE = re.compile(
-    r"FINAL ANSWER:\s*\$?\s*(-?[\d,]*\.?\d+)", re.IGNORECASE
+    r"FINAL ANSWER[*_]*\s*:\s*[*_]*\s*\$?\s*[*_]*\s*(-?[\d,]*\.?\d+)", re.IGNORECASE
 )
 
 

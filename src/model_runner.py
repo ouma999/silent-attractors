@@ -187,12 +187,24 @@ class RunResult:
 
 def run_model_on_task(client: ModelClient, task: Task, trial: int = 0) -> RunResult:
     start = time.time()
-    try:
-        response = client.complete(task.instruction)
-        error = None
-    except Exception as exc:  # noqa: BLE001
-        response = ""
-        error = str(exc)
+    response, error = "", None
+    # Retry transient API failures (rate limits, server errors, timeouts) with
+    # exponential backoff, so infrastructure problems are not scored as model
+    # failures. Non-transient errors (bad key, no credit) fail immediately.
+    delays = [5, 10, 20, 40, 60]
+    for attempt in range(len(delays) + 1):
+        try:
+            response = client.complete(task.instruction)
+            error = None
+            break
+        except Exception as exc:  # noqa: BLE001
+            response = ""
+            error = str(exc)
+            transient = any(code in error for code in ("429", "500", "502", "503", "504", "timed out", "Timeout"))
+            if "insufficient_quota" in error or not transient or attempt == len(delays):
+                break
+            print(f"  {task.task_id} trial {trial}: {error[:60]} -- retrying in {delays[attempt]}s")
+            time.sleep(delays[attempt])
     latency = time.time() - start
     return RunResult(
         task_id=task.task_id,
