@@ -44,6 +44,20 @@ def build_clients(provider: str, model: str | None) -> list:
     raise ValueError(f"Unknown provider: {provider}")
 
 
+def load_existing(tasks, clients, results_dir: Path) -> list:
+    """Rebuild RunResults from per-call JSON files saved by earlier runs."""
+    from model_runner import RunResult
+    out = []
+    for task in tasks:
+        for client in clients:
+            for f in sorted(results_dir.glob(f"{task.task_id}__{client.name}*.json")):
+                d = json.loads(f.read_text(encoding="utf-8"))
+                out.append(RunResult(task_id=d["task_id"], model_name=d["model_name"],
+                                     raw_response=d["raw_response"], latency_sec=d["latency_sec"],
+                                     trial=d.get("trial", 0), error=d.get("error")))
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the adversarial eval pipeline")
     parser.add_argument("--provider", default="mock",
@@ -55,6 +69,12 @@ def main():
                               "Use >1 to get a real pass rate instead of a single "
                               "0-or-1 result. Each trial is a separate API call, so cost "
                               "scales linearly with this value.")
+    parser.add_argument("--tasks", default=None,
+                         help="Comma-separated task ids to run (default: all tasks)")
+    parser.add_argument("--score-existing", action="store_true",
+                         help="Do not call any API. Score the raw response files already "
+                              "saved in data/results/ for the chosen model (use after "
+                              "stopping a long run with Ctrl+C).")
     args = parser.parse_args()
 
     if args.trials < 1:
@@ -65,14 +85,20 @@ def main():
     results_dir = repo_root / "data" / "results"
 
     tasks = load_all_tasks(tasks_dir)
+    if args.tasks:
+        wanted = {s.strip() for s in args.tasks.split(",") if s.strip()}
+        tasks = [t for t in tasks if t.task_id in wanted]
     print(f"Loaded {len(tasks)} tasks from {tasks_dir}")
 
     clients = build_clients(args.provider, args.model)
-    n_calls = len(tasks) * len(clients) * args.trials
-    print(f"Running {len(clients)} model(s): {[c.name for c in clients]} "
-          f"x {args.trials} trial(s) = {n_calls} API call(s)")
-
-    run_results = run_all(tasks, clients, results_dir, trials=args.trials)
+    if args.score_existing:
+        run_results = load_existing(tasks, clients, results_dir)
+        print(f"Scoring {len(run_results)} saved responses (no API calls).")
+    else:
+        n_calls = len(tasks) * len(clients) * args.trials
+        print(f"Running {len(clients)} model(s): {[c.name for c in clients]} "
+              f"x {args.trials} trial(s) = {n_calls} API call(s)", flush=True)
+        run_results = run_all(tasks, clients, results_dir, trials=args.trials)
 
     errored = [r for r in run_results if r.error]
     if errored:

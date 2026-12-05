@@ -238,11 +238,15 @@ def run_all(
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     all_results = []
+    total = len(tasks) * len(clients) * trials
     for task in tasks:
         for client in clients:
             for trial in range(trials):
                 result = run_model_on_task(client, task, trial=trial)
                 all_results.append(result)
+                status = "API ERROR" if result.error else "answered"
+                print(f"  [{len(all_results)}/{total}] {task.task_id} | {client.name} | "
+                      f"trial {trial}: {status} in {result.latency_sec:.0f}s", flush=True)
                 suffix = f"__trial{trial}" if trials > 1 else ""
                 out_path = results_dir / f"{task.task_id}__{client.name}{suffix}.json"
                 out_path.write_text(json.dumps({
