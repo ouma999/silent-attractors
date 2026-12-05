@@ -1,0 +1,18 @@
+[task]
+id = "demo_fx_translation_staleness"
+domain = "accounting_asc830"
+title = "Translated Earnings of a Mid-Year Acquisition with a Superseded Rate"
+difficulty = "hard"
+failure_family = "staleness_error"
+failure_family_name = "staleness_error"
+timeout_sec = 1800
+
+[oracle]
+answer_type = "numeric"
+answer = 1145020.00
+tolerance_pct = 1.0
+
+[metadata]
+category = "business_operations"
+subcategory = "foreign_currency_consolidation"
+source = "author-designed task; all companies, people and figures are fictional"

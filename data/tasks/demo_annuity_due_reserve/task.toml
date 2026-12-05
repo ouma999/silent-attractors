@@ -1,0 +1,18 @@
+[task]
+id = "demo_annuity_due_reserve"
+domain = "actuarial_reserving"
+title = "Annuity-Due Reserve with a Delayed COLA and a Two-Step Rate Structure"
+difficulty = "hard"
+failure_family = "temporal_coupling"
+failure_family_name = "temporal_coupling"
+timeout_sec = 1800
+
+[oracle]
+answer_type = "numeric"
+answer = 438458.00
+tolerance_pct = 0.5
+
+[metadata]
+category = "business_operations"
+subcategory = "actuarial_reserving"
+source = "author-designed task; all companies, people and figures are fictional"

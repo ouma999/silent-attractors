@@ -1,0 +1,18 @@
+[task]
+id = "demo_deferred_tax_rate_change"
+domain = "accounting_asc740"
+title = "Deferred Taxes with an Enacted Future Rate Change and a Pending Bill"
+difficulty = "hard"
+failure_family = "assumption_violation"
+failure_family_name = "assumption_violation"
+timeout_sec = 1800
+
+[oracle]
+answer_type = "numeric"
+answer = 274000.00
+tolerance_pct = 1.0
+
+[metadata]
+category = "business_operations"
+subcategory = "income_tax_provision"
+source = "author-designed task; all companies, people and figures are fictional"

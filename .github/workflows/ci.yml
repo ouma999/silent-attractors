@@ -27,5 +27,14 @@ jobs:
       - name: Validate FX task oracle and distractor tiers
         run: cd data/tasks/demo_fx_consolidation/tests && python3 test_outputs.py
 
+      - name: Validate FX translation staleness task oracle and distractor tiers
+        run: cd data/tasks/demo_fx_translation_staleness/tests && python3 test_outputs.py
+
+      - name: Validate deferred tax rate change task oracle and distractor tiers
+        run: cd data/tasks/demo_deferred_tax_rate_change/tests && python3 test_outputs.py
+
+      - name: Validate annuity-due reserve task oracle and distractor tiers
+        run: cd data/tasks/demo_annuity_due_reserve/tests && python3 test_outputs.py
+
       - name: Smoke-test pipeline end to end (mock provider, no API key)
         run: cd src && python3 run_pipeline.py --provider mock
