@@ -74,7 +74,7 @@ class AnthropicClient(ModelClient):
 
 
 class OpenAIClient(ModelClient):
-    def __init__(self, model: str = "gpt-5", max_tokens: int = 16384):
+    def __init__(self, model: str = "gpt-5", max_tokens: int = 64000):
         self.name = model
         self.model = model
         self.max_tokens = max_tokens
