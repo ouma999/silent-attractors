@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Standard benchmarks increasingly saturate against frontier language models, yet models continue to fail in production on tasks that require one non-obvious reasoning step diverging from a trained professional reflex. We introduce a task design methodology for constructing adversarial evaluation tasks that isolate this failure mode, which we term a \emph{silent attractor}: a plausible, confidently stated answer produced by a common heuristic or memorized pattern that is not supported by the specific facts of the problem. Each task is validated against two references before inclusion: an oracle solution that must pass, and a naive/reflex solution constructed from the most common professional shortcut, which must fail. We describe a nine-family taxonomy of failure mechanisms observed across accepted tasks spanning financial accounting, pension cost restatement, and distributed systems domains, and report pass rates of current frontier models against a pilot task set. We release our task construction methodology, a reproducible evaluation harness, and the pilot task set to support further adversarial benchmark construction.
+Standard benchmarks increasingly saturate against frontier language models, yet models continue to fail in production on tasks that require one non-obvious reasoning step diverging from a trained professional reflex. We introduce a task design methodology for constructing adversarial evaluation tasks that isolate this failure mode, which we term a \emph{silent attractor}: a plausible, confidently stated answer produced by a common heuristic or memorized pattern that is not supported by the specific facts of the problem. Each task is validated against two references before inclusion: an oracle solution that must pass, and a naive/reflex solution constructed from the most common professional shortcut, which must fail. We describe a nine-family taxonomy of failure mechanisms observed across accepted tasks spanning financial accounting, pension cost restatement, and distributed systems domains, and report pass rates of five current models on five validated tasks. Reasoning models pass 44 of 45 trials on the harder tasks, but only after minutes of reasoning per item, while a fast model passes 5 of 15. We release our task construction methodology, a reproducible evaluation harness, and the pilot task set to support further adversarial benchmark construction.
 \end{abstract}
 
 \section{Introduction}
@@ -23,7 +23,7 @@ This paper describes a task construction methodology, developed and iterated acr
 
 Reliable measurement of such failures is also a governance need. Risk management frameworks for automated systems in the United States emphasize valid, reliable and measurable performance \citep{nist2023rmf,nist2024genai}, the federal AI Action Plan calls for a national evaluation ecosystem \citep{whitehouse2025actionplan}, and long-standing model risk guidance for financial institutions requires that models be validated against their intended use \citep{fed2011sr117}.
 
-\paragraph{Contributions.} (1) A task construction and validation methodology, oracle-passes / naive-reflex-fails, for building silent-attractor tasks. (2) A nine-family taxonomy of the reasoning mechanisms that produce this failure mode. (3) A reproducible evaluation harness (task loader, multi-provider model runner, automatic verifier, and statistical reporting with Wilson score confidence intervals \citep{wilson1927probable,brown2001interval}) released alongside a pilot task set. (4) Pilot results across current frontier models on financial accounting tasks constructed with this methodology.
+\paragraph{Contributions.} (1) A task construction and validation methodology, oracle-passes / naive-reflex-fails, for building silent-attractor tasks. (2) A nine-family taxonomy of the reasoning mechanisms that produce this failure mode. (3) A reproducible evaluation harness (task loader, multi-provider model runner, automatic verifier, and statistical reporting with Wilson score confidence intervals \citep{wilson1927probable,brown2001interval}) released alongside a pilot task set. (4) Results for five models across three providers, showing that reliability on these tasks tracks reasoning effort.
 
 \section{Related Work}
 \paragraph{Benchmark saturation and dynamic evaluation.} Broad evaluation suites \citep{liang2023helm,srivastava2023bigbench} and expert-level question sets \citep{rein2024gpqa,phan2025hle} track general capability, while task-grounded benchmarks such as SWE-bench \citep{jimenez2024swebench} evaluate end-to-end work products. Human-and-model-in-the-loop collection \citep{kiela2021dynabench,nie2020anli} and behavioral testing \citep{ribeiro2020checklist} showed that targeted construction exposes failures hidden by aggregate accuracy. Our oracle/naive validation gate is a lightweight, single-author analogue of these adversarial filtering procedures, specialized to professional quantitative workflows. Reproducibility concerns in LLM evaluation \citep{biderman2024trenches} motivate our release of a deterministic verifier and fixed tolerances.
@@ -78,34 +78,29 @@ We release a lightweight, provider-agnostic evaluation harness alongside this pa
 \item \textbf{Statistical reporting} computes pass rates with Wilson score confidence intervals \citep{wilson1927probable,brown2001interval}, appropriate for the small-sample binomial proportions typical of a hand-constructed adversarial task set, and renders bar-chart figures directly from scored results.
 \end{itemize}
 
-\section{Pilot Results}\label{sec:results}
-We report results on a two-task pilot set spanning ASC 715 (pension accounting) and ASC 830 (foreign currency consolidation), instantiating the temporal coupling and assumption violation mechanisms respectively. Both tasks were validated per Section~3: the oracle solution passes within a 1\% tolerance and the naive reflex solution fails by a wide margin (24.3\% and 20.0\% relative error respectively). Each task is accompanied by multiple source artifacts (a SQLite data extract, and either a spreadsheet or a short policy memo PDF) mirroring the multi-source structure of the source platform's tasks, fictionalized to avoid disclosing any live evaluation content.
+\section{Results}\label{sec:results}
+\paragraph{Task set.} We evaluate five validated tasks. Two pilot tasks cover ASC 715 (pension restatement; temporal coupling) and ASC 830 (foreign currency consolidation; assumption violation). Three further tasks were constructed to be harder: an ASC 830 translation of a mid-year acquisition with a superseded average rate (staleness error), an ASC 740 deferred tax measurement with an enacted future rate change and a pending, unenacted bill (assumption violation), and an actuarial annuity-due reserve with a delayed cost-of-living adjustment and a two-step discount structure (temporal coupling). Every task passes the validation gate of Section~3: the oracle passes and every modeled shortcut fails outside tolerance (1\%, or 0.5\% for the reserve task).
 
-\begin{table}[h]\centering
-\begin{tabular}{llll}\toprule
-Task & Domain & Failure mechanism & Naive/oracle gap\\\midrule
-demo pension restatement & ASC 715 & Temporal coupling & 24.3\%\\
-demo fx consolidation & ASC 830 & Assumption violation & 20.0\%\\\bottomrule
+\paragraph{Models and protocol.} We ran five models through the provider APIs: claude-sonnet-4-6, claude-haiku-4-5, gpt-5, gpt-5-mini and gemini-3.8-flash. Each model received each task as a single prompt; pass rates use 95\% Wilson intervals. API failures (rate limits, timeouts, empty completions) are excluded from scoring rather than counted as model errors.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccccc}\toprule
+ & \multicolumn{2}{c}{Pilot tasks} & \multicolumn{3}{c}{Harder tasks ($n{=}5$ each)}\\
+Model & FX consol. & Pension & FX staleness & Deferred tax & Annuity reserve\\\midrule
+claude-sonnet-4-6 & 60/60 & 58/60 & -- & -- & --\\
+gpt-5 & 15/15 & 15/15 & 5/5 & 5/5 & 5/5\\
+gemini-3.8-flash & 15/15 & 15/15 & 5/5 & 5/5 & 5/5\\
+gpt-5-mini & -- & -- & 5/5 & 5/5 & 4/5\\
+claude-haiku-4-5 & 3/5 & 3/5 & 0/5 & 4/5 & 1/5\\\bottomrule
 \end{tabular}
-\caption{Pilot task summary.}
+\caption{Pass counts by model and task. On the harder tasks, the three reasoning models pass 44 of 45 trials; claude-haiku-4-5 passes 5 of 15 (Fisher exact $p<10^{-6}$).}\label{tab:results}
 \end{table}
 
-\paragraph{Model results.} We ran the harness against two Anthropic models via the provider API (Table~\ref{tab:results}). Pass rates use 95\% Wilson intervals.
+\paragraph{Reliability tracks reasoning effort.} The models that passed did so by reasoning at length. On the annuity-due reserve, gpt-5 took 184--550 seconds per completion and gpt-5-mini 119--250 seconds, against 7--16 seconds for the same models on the deferred tax task. claude-haiku-4-5 answered every harder task in 4--9 seconds and failed two thirds of them, including all five trials of the staleness task. The failure mode the methodology targets is therefore not eliminated in current systems; it is avoided only when a deployment pays for extended reasoning. For a reporting team choosing a fast, low-cost model, the tasks expose a large and measurable reliability gap.
 
-\begin{table}[h]\centering
-\begin{tabular}{lllrr}\toprule
-Model & Task & Mechanism & Pass & 95\% CI\\\midrule
-claude-sonnet-4-6 ($n{=}60$/task) & fx consolidation & Assumption violation & 60/60 & [94\%, 100\%]\\
- & pension restatement & Temporal coupling & 58/60 & [89\%, 99\%]\\
-claude-haiku-4-5 ($n{=}5$/task) & fx consolidation & Assumption violation & 3/5 & [23\%, 88\%]\\
- & pension restatement & Temporal coupling & 3/5 & [23\%, 88\%]\\\bottomrule
-\end{tabular}
-\caption{Pilot results. Pooled, Sonnet (30/30 at $n{=}15$) and Haiku (6/10) differ significantly (Fisher exact $p=0.0023$).}\label{tab:results}
-\end{table}
+\paragraph{Reading the failures.} Inspecting failing completions changes the interpretation of aggregate scores. On the pilot tasks, both Sonnet failures were off-mechanism (one arithmetic slip; one completion truncated by the harness token limit). Haiku's pilot FX failures avoided the targeted trap and then flipped the sign of a loss; its pilot pension failures landed on an intermediate tier not modeled by the original naive baseline, which we added. The single gpt-5-mini miss on the reserve task (435{,}963 against an oracle of 438{,}458) lies 0.57\% from the oracle and matches no modeled shortcut, so it is a near miss rather than a trap failure; its completion contained no visible working, so the cause cannot be determined.
 
-\paragraph{Reading the failures.} Inspecting every failing completion changes the interpretation of the aggregate numbers. Both Sonnet pension failures were off-mechanism: one arithmetic slip on the final summation after both traps were handled correctly, and one completion truncated by the harness token limit after reaching a passing value. Haiku's two FX failures correctly identified the highly inflationary economy and routed the remeasurement loss to net income (avoiding the targeted trap), then flipped the sign of the loss. Haiku's two pension failures were on-mechanism but landed on an intermediate tier (correct partition, unprorated separated cohort) not modeled by the original naive baseline; we added this tier to the reference solutions.
-
-\paragraph{Implications.} (i) The two pilot tasks discriminate a capability gradient (Haiku vs.\ Sonnet) but do not yet bite the strongest model tested: Sonnet's mechanism-level pass rate is effectively 100\% on both. Harder instances are required for frontier-level discrimination. (ii) A binary final-number verifier conflates conceptual failures with arithmetic and infrastructure failures. We therefore recommend tier-tagged scoring, in which each response is classified by which reference tier (oracle, naive, partial, sign error) it matches, rather than pass/fail alone. (iii) Token limits are a measurement-validity parameter, not an implementation detail; we raised the limit from 1{,}024 to 4{,}096 after observing truncation.
+\paragraph{Implications.} (i) Frontier reasoning models solve these tasks, but at a cost in latency and compute that grows with the number of interacting facts. (ii) Fast models fail on exactly the standards-driven exceptions that matter in reporting. (iii) A binary final-number verifier conflates conceptual failures with arithmetic, sign and infrastructure failures, motivating tier-tagged scoring. (iv) Token limits and timeouts are measurement-validity parameters: an early run recorded empty completions from a reasoning model that exhausted its output budget, which a naive harness would have scored as model failures.
 
 \section{Discussion and Limitations}
 The pilot set reported here is intentionally small; the central contribution of this paper is the task construction methodology and harness, not a large-scale leaderboard. A full study should expand the task set substantially (target: 30--50 tasks spanning multiple failure families and domains) and report results across a representative set of current frontier models. Automatic numeric answer extraction is a simplification; tasks requiring structured or free-text answers would need a more general verifier, and any use of a model-based judge for non-numeric answers should be cross-checked against known LLM-judge reliability issues \citep{zheng2023judge,wang2024fair}.

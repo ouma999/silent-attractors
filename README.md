@@ -15,14 +15,15 @@ The focus is financial and regulatory reporting (pension accounting under ASC 71
 
 ## Results so far
 
-| Model | Task | Pass | 95% CI |
-|---|---|---:|---|
-| claude-sonnet-4-6 (n=60/task) | fx consolidation | 60/60 | [94%, 100%] |
-| claude-sonnet-4-6 (n=60/task) | pension restatement | 58/60 | [89%, 99%] |
-| claude-haiku-4-5 (n=5/task) | fx consolidation | 3/5 | [23%, 88%] |
-| claude-haiku-4-5 (n=5/task) | pension restatement | 3/5 | [23%, 88%] |
+| Model | FX consol. | Pension | FX staleness | Deferred tax | Annuity reserve |
+|---|---|---|---|---|---|
+| claude-sonnet-4-6 | 60/60 | 58/60 | – | – | – |
+| gpt-5 | 15/15 | 15/15 | 5/5 | 5/5 | 5/5 |
+| gemini-3.8-flash | 15/15 | 15/15 | 5/5 | 5/5 | 5/5 |
+| gpt-5-mini | – | – | 5/5 | 5/5 | 4/5 |
+| claude-haiku-4-5 | 3/5 | 3/5 | 0/5 | 4/5 | 1/5 |
 
-The tasks separate a capability gradient (pooled Fisher exact p = 0.0023) but do not yet challenge the strongest model tested. Reading every failing completion also showed that a pass/fail verifier mixes conceptual errors with arithmetic slips and truncation. Both points are discussed in the summary and the paper.
+Reasoning models pass 44 of 45 trials on the three harder tasks, but take minutes per item on the annuity reserve (gpt-5: 184–550 s). claude-haiku-4-5 answers in 4–9 s and passes 5 of 15 (Fisher exact p < 1e-6). Reliability on these tasks tracks reasoning effort. Details in the paper and `data/results/eval_summary.md`.
 
 ## Repository layout
 
