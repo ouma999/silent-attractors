@@ -101,7 +101,18 @@ class OpenAIClient(ModelClient):
         )
         resp.raise_for_status()
         data = resp.json()
-        return data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        content = choice["message"].get("content") or ""
+        if not content.strip():
+            # Reasoning models can spend the whole token budget thinking and
+            # return no visible answer. Record that as an API-side failure,
+            # not as a wrong answer.
+            usage = data.get("usage", {})
+            raise RuntimeError(
+                f"empty response (finish_reason={choice.get('finish_reason')}, "
+                f"refusal={choice['message'].get('refusal')}, usage={usage})"
+            )
+        return content
 
 
 class GeminiClient(ModelClient):
